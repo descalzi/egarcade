@@ -20,3 +20,22 @@ The summer hero sheets follow the cell sizes and frame order in `docs/characters
 | `hero-jump.png` | 76 × 60 | Rise, hang, landing, ground kick |
 | `hero-kick-prep.png` | 76 × 60 | Ground kick wind-up |
 | `hero-pickup.png` | 76 × 70 | Crouching pickup |
+
+## Bouncy castle enemy
+
+`bouncy-castle-enemy.png` contains ten 112 × 112 cells in one transparent row. Its default facing is screen-left. Read the cells from left to right.
+
+| Cell | Pose |
+| --- | --- |
+| 1 | Idle wobble |
+| 2 | Squash wind-up |
+| 3 | Spring-off |
+| 4 | Airborne bounce |
+| 5 | Landing slam |
+| 6 | Hurt |
+| 7 | Puncture and air jet |
+| 8 | Half-deflated |
+| 9 | Final sag |
+| 10 | Flat fabric with snare |
+
+The grounded frames end at the same baseline, with four transparent rows below the art. The spring-off and airborne frames sit 5 and 11 pixels above that baseline, respectively.
