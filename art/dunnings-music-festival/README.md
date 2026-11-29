@@ -76,3 +76,22 @@ The grounded frames end at the same baseline, with four transparent rows below t
 | 9 | Dazed sit-up with microphone rolling away |
 
 `rugbier-carry-off.png` contains two 192 × 96 cells in one transparent row. The teammates face screen-right and alternate their strides as they carry the Rugbier overhead.
+
+## One Man Band enemy
+
+`one-man-band-enemy.png` contains ten 112 × 112 cells in one transparent row. The musician faces screen-left in combat and screen-right as he flees. Read the cells from left to right.
+
+| Cell | Pose |
+| --- | --- |
+| 1 | First idle stomp |
+| 2 | Opposite-foot stomp |
+| 3 | Drumstick wind-up |
+| 4 | Drumstick throw |
+| 5 | Cymbal wind-up |
+| 6 | Cymbal throw |
+| 7 | Hurt with harmonica popping out |
+| 8 | Defeat with instruments flying |
+| 9 | Seated daze in the instrument pile |
+| 10 | Rightward escape with the keyboard left behind |
+
+`one-man-band-projectiles.png` contains eight 32 × 32 cells in one transparent row. Cells 1–4 show the drumstick rotating end over end in quarter turns. Cells 5–8 show the cymbal face-on, tilted, edge-on and tilted back.
