@@ -112,5 +112,8 @@ The reveller faces screen-right. Each transparent sprite sheet is one row. Read 
 | `reveller-zombie.png` | 76 × 60 | Walk A, walk B, attack wind-up, grab |
 | `reveller-zombie-hurt.png` | 76 × 70 | Recoil with hat airborne, knocked down |
 | `reveller-zombie-rise.png` | 76 × 60 | Low crouch, rising and reaching |
+| `reveller-zombie-sink.png` | 76 × 60 | Buckle, pull knees up, tuck into a ball |
+
+For a buried spawn, open the hole and raise the two rise poses through its ground line before switching to the walk cycle. On defeat, open the hole beneath the reveller, play the three folding poses, then lower the final tucked pose through the ground line and close the hole. The Big Reveal’s `drawShopperZombie` and `drawPortal` in `docs/play/js/enemies.js` show how to clip the sprite at ground level and animate the hole. The reveller sheets supply the character art. The episode renderer supplies the hole, clipping and movement.
 
 Location references include John Baker’s [West Street photograph](https://www.geograph.org.uk/photo/2413355) and Ed of the South’s [Sunnyside Recreation Ground photograph](https://www.geograph.org.uk/photo/3560585).
