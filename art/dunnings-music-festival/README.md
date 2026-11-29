@@ -149,7 +149,10 @@ Both finale sheets use transparent 96 × 96 cells. Each row is a separate four-f
 
 | File | Dimensions | Row order |
 | --- | --- | --- |
-| `finale-performers.webp` | 384 × 384 | Drummer, guitarist, singer, keyboard player |
+| `finale-performers.webp` | 384 × 384 | Disco drummer, guitarist, singer, keyboard player |
+| `finale-performers-rock.webp` | 384 × 384 | Rock drummer, electric guitarist, singer, keyboard player |
+| `finale-performers-jazz.webp` | 384 × 384 | Jazz drummer, double bassist, saxophonist, pianist |
+| `finale-performers-oompah.webp` | 384 × 384 | Oompah drummer, tuba player, trumpet player, accordionist |
 | `finale-crowd.webp` | 384 × 192 | Family with child on shoulders, grandparent with dancing children |
 
 The launch images share a cover illustration with space above the characters for the site title. Use `episode-poster.webp` at 1120 × 630, `episode-poster-small.webp` at 560 × 315, and `episode-share.webp` at 800 × 450.
