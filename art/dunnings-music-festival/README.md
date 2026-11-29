@@ -117,3 +117,39 @@ The reveller faces screen-right. Each transparent sprite sheet is one row. Read 
 For a buried spawn, open the hole and raise the two rise poses through its ground line before switching to the walk cycle. On defeat, start with the original flat knockdown in the first sink cell. Play the next three cells as the reveller curls up from his back, then lower the final tucked pose through the hole’s ground line and close the hole. The Big Reveal’s `drawShopperZombie` and `drawPortal` in `docs/play/js/enemies.js` show how to clip the sprite at ground level and animate the hole. The reveller sheets supply the character art. The episode renderer supplies the hole, clipping and movement.
 
 Location references include John Baker’s [West Street photograph](https://www.geograph.org.uk/photo/2413355) and Ed of the South’s [Sunnyside Recreation Ground photograph](https://www.geograph.org.uk/photo/3560585).
+
+## Remaining stage art
+
+| Stage | Approach background (480 × 270) | Existing arena | Story poster (800 × 450) |
+| --- | --- | --- | --- |
+| 2 | `east-court-approach.webp` | `meridian-hall.webp` | `story-guitar.webp` |
+| 3 | `sports-club-approach.webp` | `rugby-club.webp` | `story-microphone.webp` |
+| 4 | `dunnings-pub-gate.webp` | `dunnings-pub-garden.webp` | `story-keyboard.webp` |
+
+The recovery posters show what happened after each boss. The recovered instruments appear in those posters and in the finale’s band art. The story renderer supplies the caption.
+
+Location references include the Town Council’s [East Court Grounds](https://www.eastgrinstead.gov.uk/east-court/grounds/), the [East Grinstead Sports Club site](https://egsc.org.uk/), and the supplied Old Dunnings Mill frontage and garden photos. The backgrounds adapt those views to leave room for a side-scrolling fight.
+
+## Festival enemies and bonus
+
+The transparent enemy sheets use one row of 76 × 60 cells. Read poses from left to right. The deckchair, bunting snake and flamingo face screen-right. The deckchair’s hop and flamingo’s hop sit 5 pixels above their grounded baseline.
+
+| File | Cells | Poses |
+| --- | --- | --- |
+| `deckchair-enemy.png` | 5 | Folded idle, hop, open jaws, snap shut, broken collapse |
+| `bunting-snake-enemy.png` | 4 | Slither A, slither B, stretched dash, defeat knot |
+| `inflatable-flamingo-enemy.png` | 5 | Idle, hop, hit squash, tall rebound, popped |
+| `rolling-roadie-crate-enemy.png` | 5 | Upright, first end, inverted, other end, burst open |
+
+`ice-cream-bonus.png` is a transparent 40 × 40 pickup for the 750-point bonus.
+
+## Finale and launch art
+
+Both finale sheets use transparent 96 × 96 cells. Each row is a separate four-frame loop.
+
+| File | Dimensions | Row order |
+| --- | --- | --- |
+| `finale-performers.webp` | 384 × 384 | Drummer, guitarist, singer, keyboard player |
+| `finale-crowd.webp` | 384 × 192 | Family with child on shoulders, grandparent with dancing children |
+
+The launch images share a cover illustration with space above the characters for the site title. Use `episode-poster.webp` at 1120 × 630, `episode-poster-small.webp` at 560 × 315, and `episode-share.webp` at 800 × 450.
