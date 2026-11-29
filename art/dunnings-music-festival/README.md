@@ -1,0 +1,97 @@
+# The Dunnings Music Festival art
+
+Each background is a 480 × 270 WebP, matching the EG Arcade canvas. The pub and other buildings are drawn from the East Grinstead location references.
+
+| File | Location |
+| --- | --- |
+| `rugby-club.webp` | East Grinstead Rugby Club pitch |
+| `meridian-hall.webp` | Meridian Hall forecourt and meridian marker |
+| `dunnings-pub-garden.webp` | The Dunnings pub garden and outdoor finale stage |
+
+The transparent `festival-props.png` sheet has four 32 × 32 cells. From left to right, they contain the roadie flight case, the chips prize, a full pint and the burger pickup.
+
+The summer hero sheets follow the cell sizes and frame order in `docs/characters/heroes/heroes.js`. Where the sheets have two rows, Lizzy is above George. In the two single-row sheets, Lizzy is left of George.
+
+| File | Cell size | Frames per hero |
+| --- | --- | --- |
+| `hero-select.png` | 80 × 108 | Full-body select pose |
+| `hero-poses.png` | 76 × 60 | Idle, spare walk pose, punch, air kick |
+| `hero-moves.png` | 76 × 60 | Walk 1, walk 2, walk 3, hit reaction |
+| `hero-jump.png` | 76 × 60 | Rise, hang, landing, ground kick |
+| `hero-kick-prep.png` | 76 × 60 | Ground kick wind-up |
+| `hero-pickup.png` | 76 × 70 | Crouching pickup |
+
+## Bouncy castle enemy
+
+`bouncy-castle-enemy.png` contains ten 112 × 112 cells in one transparent row. Its default facing is screen-left. Read the cells from left to right.
+
+| Cell | Pose |
+| --- | --- |
+| 1 | Idle wobble |
+| 2 | Squash wind-up |
+| 3 | Spring-off |
+| 4 | Airborne bounce |
+| 5 | Landing slam |
+| 6 | Hurt |
+| 7 | Puncture and air jet |
+| 8 | Half-deflated |
+| 9 | Final sag |
+| 10 | Flat fabric with snare |
+
+The grounded frames end at the same baseline, with four transparent rows below the art. The spring-off and airborne frames sit 5 and 11 pixels above that baseline, respectively.
+
+## Magician enemy
+
+`magician-enemy.png` has ten 112 × 112 cells in one transparent row. The magician faces screen-left. Read the cells from left to right.
+
+| Cell | Pose |
+| --- | --- |
+| 1 | Idle wand twirl |
+| 2 | Fan of cards wind-up |
+| 3 | Card throw |
+| 4 | Bow with hat swept off |
+| 5 | Vanish in purple smoke |
+| 6 | Hat and smoke wisp |
+| 7 | Reappear from hat |
+| 8 | Hurt with hat askew |
+| 9 | Seated defeat |
+| 10 | Legs in hat with guitar beside it |
+
+`magician-card-projectile.png` has four 32 × 32 cells in one transparent row. From left to right, the card is face-on, turning, edge-on and turning back. The trail extends to the right for a projectile travelling left.
+
+## Rugbier enemy
+
+`rugbier-enemy.png` contains nine 112 × 112 cells in one transparent row. The Rugbier faces screen-left in combat. Read the cells from left to right.
+
+| Cell | Pose |
+| --- | --- |
+| 1 | Crouched idle |
+| 2 | Scrum crouch wind-up |
+| 3 | Charge, first stride |
+| 4 | Charge, opposite stride |
+| 5 | Skid with grass |
+| 6 | Stunned |
+| 7 | Hurt |
+| 8 | Defeated on his back |
+| 9 | Dazed sit-up with microphone rolling away |
+
+`rugbier-carry-off.png` contains two 192 × 96 cells in one transparent row. The teammates face screen-right and alternate their strides as they carry the Rugbier overhead.
+
+## One Man Band enemy
+
+`one-man-band-enemy.png` contains ten 112 × 112 cells in one transparent row. The musician faces screen-left in combat and screen-right as he flees. Read the cells from left to right.
+
+| Cell | Pose |
+| --- | --- |
+| 1 | First idle stomp |
+| 2 | Opposite-foot stomp |
+| 3 | Drumstick wind-up |
+| 4 | Drumstick throw |
+| 5 | Cymbal wind-up |
+| 6 | Cymbal throw |
+| 7 | Hurt with harmonica popping out |
+| 8 | Defeat with instruments flying |
+| 9 | Seated daze in the instrument pile |
+| 10 | Rightward escape with the keyboard left behind |
+
+`one-man-band-projectiles.png` contains eight 32 × 32 cells in one transparent row. Cells 1–4 show the drumstick rotating end over end in quarter turns. Cells 5–8 show the cymbal face-on, tilted, edge-on and tilted back.
