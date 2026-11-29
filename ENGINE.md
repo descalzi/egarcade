@@ -101,4 +101,4 @@ When the story ends, the episode calls `finishStory(state, message)`. That shows
 
 ## Hosting
 
-Cloudflare serves `docs/` as static assets for the `eg-arcade` Worker. Branches other than `main` build a preview with `npx wrangler versions upload --assets=docs --compatibility-date 2026-11-27`, which is set in the Worker's build settings rather than in a config file.
+Cloudflare serves `docs/` as static assets for the `eg-arcade` Worker, deployed from `main` with the deploy command set in the Worker's build settings. There is no Wrangler config file in the repo.
