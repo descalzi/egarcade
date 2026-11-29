@@ -101,12 +101,14 @@ When the story ends, the episode calls `finishStory(state, message)`. That shows
 
 ## Hosting
 
-Cloudflare serves `docs/` as static assets for the `eg-arcade` Worker, deployed from `main` with the deploy command set in the Worker's build settings. There is no Wrangler config file in the repo.
+Cloudflare serves `docs/` as static assets for the `eg-arcade` Worker. `wrangler.jsonc` at the repo root holds the settings every build needs: the Worker name, the compatibility date and the `docs` assets folder. Keep its `name` as `eg-arcade`, the Worker's name in Cloudflare, or the build stops with a name mismatch.
 
-Each pull request branch also builds a preview version of `eg-arcade` without making it live. Its deploy command, set in the branch Worker's build settings, is:
+`main` deploys with the deploy command set in the Worker's build settings.
+
+Each pull request branch builds a preview version of `eg-arcade` without making it live. Because the compatibility date now comes from `wrangler.jsonc`, a branch build no longer fails with "A compatibility_date is required" when its deploy command leaves the flag out. The branch deploy command is set on the `eg-arcade` Worker's build settings, in the Previews tab (next to the Production tab), as the preview deploy command. Leave its build command empty. It is:
 
 ```
-env -u WRANGLER_CI_MATCH_TAG npx wrangler versions upload --assets=docs --name eg-arcade --compatibility-date 2026-11-27
+env -u WRANGLER_CI_MATCH_TAG npx wrangler versions upload
 ```
 
-Clearing `WRANGLER_CI_MATCH_TAG` works around a Cloudflare bug where branch builds carry a tag that matches no Worker ([workers-sdk #15682](https://github.com/cloudflare/workers-sdk/issues/15682)). The build log prints the preview link.
+Clearing `WRANGLER_CI_MATCH_TAG` works around a Cloudflare bug where branch builds carry a tag that matches no Worker ([workers-sdk #15682](https://github.com/cloudflare/workers-sdk/issues/15682)). Editing the Worker's build settings can reset the branch command to Cloudflare's default, so if a branch build fails with "must match the name of your Worker", set the command above again. The build log prints the preview link, and the Cloudflare check on the pull request links it as `<branch>-eg-arcade.martin-descalzi.workers.dev`.

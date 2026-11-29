@@ -1,0 +1,9 @@
+// Cloudflare Worker settings shared by every build (main and pull request branches).
+// The site is plain static files in docs/, served as Worker assets. See ENGINE.md "Hosting".
+{
+  "name": "eg-arcade",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "./docs"
+  }
+}
