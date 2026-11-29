@@ -39,3 +39,22 @@ The summer hero sheets follow the cell sizes and frame order in `docs/characters
 | 10 | Flat fabric with snare |
 
 The grounded frames end at the same baseline, with four transparent rows below the art. The spring-off and airborne frames sit 5 and 11 pixels above that baseline, respectively.
+
+## Magician enemy
+
+`magician-enemy.png` has ten 112 × 112 cells in one transparent row. The magician faces screen-left. Read the cells from left to right.
+
+| Cell | Pose |
+| --- | --- |
+| 1 | Idle wand twirl |
+| 2 | Fan of cards wind-up |
+| 3 | Card throw |
+| 4 | Bow with hat swept off |
+| 5 | Vanish in purple smoke |
+| 6 | Hat and smoke wisp |
+| 7 | Reappear from hat |
+| 8 | Hurt with hat askew |
+| 9 | Seated defeat |
+| 10 | Legs in hat with guitar beside it |
+
+`magician-card-projectile.png` has four 32 × 32 cells in one transparent row. From left to right, the card is face-on, turning, edge-on and turning back. The trail extends to the right for a projectile travelling left.
