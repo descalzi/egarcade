@@ -98,3 +98,7 @@ When the story ends, the episode calls `finishStory(state, message)`. That shows
 ## Checking that The Big Reveal still plays the same
 
 `tools/replay/` plays the whole episode with a scripted bot on a fixed clock. It records every frame, every Web Audio call, the analytics page views and the page state. Run it on a copy of `main` and on your branch, then compare the two recordings. See `tools/replay/README.md`.
+
+## Hosting
+
+Cloudflare serves `docs/` as static assets for the `eg-arcade` Worker. Branches other than `main` build a preview with `npx wrangler versions upload --assets=docs --compatibility-date 2026-11-27`, which is set in the Worker's build settings rather than in a config file.
