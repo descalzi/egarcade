@@ -1,7 +1,7 @@
 // Lizzy and George, the two heroes of every EG Arcade episode.
 //
 // Every sheet has one row per hero (Lizzy row 0, George row 1) except where noted.
-//   hero-poses.png     4 cells of 76x60: idle, -, punch, air kick
+//   hero-poses.png     4 cells of 76x60: idle, (unused), punch, air kick
 //   hero-moves.png     4 cells of 76x60: walk 1, walk 2, walk 3, hurt
 //   hero-jump.png      4 cells of 76x60: rise, hang, fall/land, ground kick
 //   hero-kick-prep.png 1 cell of 76x60: ground kick wind-up
