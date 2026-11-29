@@ -102,3 +102,11 @@ When the story ends, the episode calls `finishStory(state, message)`. That shows
 ## Hosting
 
 Cloudflare serves `docs/` as static assets for the `eg-arcade` Worker, deployed from `main` with the deploy command set in the Worker's build settings. There is no Wrangler config file in the repo.
+
+Each pull request branch also builds a preview version of `eg-arcade` without making it live. Its deploy command, set in the branch Worker's build settings, is:
+
+```
+env -u WRANGLER_CI_MATCH_TAG npx wrangler versions upload --assets=docs --name eg-arcade --compatibility-date 2026-11-27
+```
+
+Clearing `WRANGLER_CI_MATCH_TAG` works around a Cloudflare bug where branch builds carry a tag that matches no Worker ([workers-sdk #15682](https://github.com/cloudflare/workers-sdk/issues/15682)). The build log prints the preview link.
