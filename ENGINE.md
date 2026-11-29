@@ -105,7 +105,7 @@ Cloudflare serves `docs/` as static assets for the `eg-arcade` Worker. `wrangler
 
 `main` deploys with the deploy command set in the Worker's build settings.
 
-Each pull request branch builds a preview version of `eg-arcade` without making it live. Because the compatibility date now comes from `wrangler.jsonc`, a branch build no longer fails with "A compatibility_date is required" when its deploy command leaves the flag out. The branch deploy command, set in the Worker's build settings, is:
+Each pull request branch builds a preview version of `eg-arcade` without making it live. Because the compatibility date now comes from `wrangler.jsonc`, a branch build no longer fails with "A compatibility_date is required" when its deploy command leaves the flag out. The branch deploy command is set on the `eg-arcade` Worker's build settings, in the Previews tab (next to the Production tab), as the preview deploy command. Leave its build command empty. It is:
 
 ```
 env -u WRANGLER_CI_MATCH_TAG npx wrangler versions upload
