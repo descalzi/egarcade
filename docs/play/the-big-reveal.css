@@ -1,0 +1,17 @@
+/* The Big Reveal: story panels whose text sits at the top of the art. */
+@layer game {
+  .mission-bubble[data-panel="shopper"] {
+    align-items: start; padding-top: min(2cqw,20px);
+  }
+  .mission-bubble[data-panel="shopper"]::before {
+    background: linear-gradient(#1a112ec9, transparent 36%);
+  }
+  @container (max-width: 550px) {
+    .mission-bubble[data-panel="disco"] {
+      align-items: start; padding-top: min(2cqw,20px);
+    }
+    .mission-bubble[data-panel="disco"]::before {
+      background: linear-gradient(#1a112eaf, transparent 32%);
+    }
+  }
+}
