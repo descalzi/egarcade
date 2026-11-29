@@ -8,7 +8,7 @@ Each background is a 480 × 270 WebP, matching the EG Arcade canvas. The pub and
 | `meridian-hall.webp` | Meridian Hall forecourt and meridian marker |
 | `dunnings-pub-garden.webp` | The Dunnings pub garden and outdoor finale stage |
 
-The transparent `festival-props.png` sheet has three 32 × 32 cells. From left to right, they contain the roadie flight case, the burger pickup and the chips prize.
+The transparent `festival-props.png` sheet has four 32 × 32 cells. From left to right, they contain the roadie flight case, the chips prize, a full pint and the burger pickup.
 
 The summer hero sheets follow the cell sizes and frame order in `docs/characters/heroes/heroes.js`. Where the sheets have two rows, Lizzy is above George. In the two single-row sheets, Lizzy is left of George.
 
