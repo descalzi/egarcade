@@ -95,3 +95,22 @@ The grounded frames end at the same baseline, with four transparent rows below t
 | 10 | Rightward escape with the keyboard left behind |
 
 `one-man-band-projectiles.png` contains eight 32 × 32 cells in one transparent row. Cells 1–4 show the drumstick rotating end over end in quarter turns. Cells 5–8 show the cymbal face-on, tilted, edge-on and tilted back.
+
+## Stage 1
+
+| File | Size | Use |
+| --- | --- | --- |
+| `west-street.webp` | 480 × 270 | West Street walk-over |
+| `sunnyside-recreation-ground.webp` | 480 × 270 | Bouncy castle arena |
+| `story-opening.webp` | 800 × 450 | Opening story at the pub |
+| `story-snare.webp` | 800 × 450 | Recovery of the snare at Sunnyside |
+
+The reveller faces screen-right. Each transparent sprite sheet is one row. Read cells from left to right.
+
+| File | Cell size | Poses |
+| --- | --- | --- |
+| `reveller-zombie.png` | 76 × 60 | Walk A, walk B, attack wind-up, grab |
+| `reveller-zombie-hurt.png` | 76 × 70 | Recoil with hat airborne, knocked down |
+| `reveller-zombie-rise.png` | 76 × 60 | Low crouch, rising and reaching |
+
+Location references include John Baker’s [West Street photograph](https://www.geograph.org.uk/photo/2413355) and Ed of the South’s [Sunnyside Recreation Ground photograph](https://www.geograph.org.uk/photo/3560585).
