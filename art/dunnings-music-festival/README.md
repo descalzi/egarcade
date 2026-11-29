@@ -58,3 +58,21 @@ The grounded frames end at the same baseline, with four transparent rows below t
 | 10 | Legs in hat with guitar beside it |
 
 `magician-card-projectile.png` has four 32 × 32 cells in one transparent row. From left to right, the card is face-on, turning, edge-on and turning back. The trail extends to the right for a projectile travelling left.
+
+## Rugbier enemy
+
+`rugbier-enemy.png` contains nine 112 × 112 cells in one transparent row. The Rugbier faces screen-left in combat. Read the cells from left to right.
+
+| Cell | Pose |
+| --- | --- |
+| 1 | Crouched idle |
+| 2 | Scrum crouch wind-up |
+| 3 | Charge, first stride |
+| 4 | Charge, opposite stride |
+| 5 | Skid with grass |
+| 6 | Stunned |
+| 7 | Hurt |
+| 8 | Defeated on his back |
+| 9 | Dazed sit-up with microphone rolling away |
+
+`rugbier-carry-off.png` contains two 192 × 96 cells in one transparent row. The teammates face screen-right and alternate their strides as they carry the Rugbier overhead.
