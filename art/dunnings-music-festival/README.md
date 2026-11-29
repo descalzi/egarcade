@@ -95,3 +95,25 @@ The grounded frames end at the same baseline, with four transparent rows below t
 | 10 | Rightward escape with the keyboard left behind |
 
 `one-man-band-projectiles.png` contains eight 32 × 32 cells in one transparent row. Cells 1–4 show the drumstick rotating end over end in quarter turns. Cells 5–8 show the cymbal face-on, tilted, edge-on and tilted back.
+
+## Stage 1
+
+| File | Size | Use |
+| --- | --- | --- |
+| `west-street.webp` | 480 × 270 | West Street walk-over |
+| `sunnyside-recreation-ground.webp` | 480 × 270 | Bouncy castle arena |
+| `story-opening.webp` | 800 × 450 | Opening story at the pub |
+| `story-snare.webp` | 800 × 450 | Recovery of the snare at Sunnyside |
+
+The reveller faces screen-right. Each transparent sprite sheet is one row. Read cells from left to right.
+
+| File | Cell size | Poses |
+| --- | --- | --- |
+| `reveller-zombie.png` | 76 × 60 | Walk A, walk B, attack wind-up, grab |
+| `reveller-zombie-hurt.png` | 76 × 70 | Recoil with hat airborne, knocked down |
+| `reveller-zombie-rise.png` | 76 × 60 | Low crouch, rising and reaching |
+| `reveller-zombie-sink.png` | 76 × 60 | Original flat knockdown, bend knees on back, roll onto upper back, tight tuck |
+
+For a buried spawn, open the hole and raise the two rise poses through its ground line before switching to the walk cycle. On defeat, start with the original flat knockdown in the first sink cell. Play the next three cells as the reveller curls up from his back, then lower the final tucked pose through the hole’s ground line and close the hole. The Big Reveal’s `drawShopperZombie` and `drawPortal` in `docs/play/js/enemies.js` show how to clip the sprite at ground level and animate the hole. The reveller sheets supply the character art. The episode renderer supplies the hole, clipping and movement.
+
+Location references include John Baker’s [West Street photograph](https://www.geograph.org.uk/photo/2413355) and Ed of the South’s [Sunnyside Recreation Ground photograph](https://www.geograph.org.uk/photo/3560585).
