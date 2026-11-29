@@ -111,4 +111,4 @@ Each pull request branch builds a preview version of `eg-arcade` without making 
 env -u WRANGLER_CI_MATCH_TAG npx wrangler versions upload
 ```
 
-Clearing `WRANGLER_CI_MATCH_TAG` works around a Cloudflare bug where branch builds carry a tag that matches no Worker ([workers-sdk #15682](https://github.com/cloudflare/workers-sdk/issues/15682)). The build log prints the preview link, and the Cloudflare check on the pull request links it as `<branch>-eg-arcade.martin-descalzi.workers.dev`.
+Clearing `WRANGLER_CI_MATCH_TAG` works around a Cloudflare bug where branch builds carry a tag that matches no Worker ([workers-sdk #15682](https://github.com/cloudflare/workers-sdk/issues/15682)). Editing the Worker's build settings can reset the branch command to Cloudflare's default, so if a branch build fails with "must match the name of your Worker", set the command above again. The build log prints the preview link, and the Cloudflare check on the pull request links it as `<branch>-eg-arcade.martin-descalzi.workers.dev`.
