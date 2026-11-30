@@ -6,6 +6,9 @@
 // Recreation Ground, which has the snare drum.
 // Stage 2: LetisGo, East Court, then the Magician on the meridian line outside
 // Meridian Hall, who has the guitar.
+// Stage 3: the sports club, the Rugbier on the rugby pitch (the microphone), the
+// pub gate, then the One-Man Band himself in the Dunnings pub garden (the
+// keyboard). Then the headliner plays the finale.
 
 // Each section is one screen. A wave lists enemies: [x, y, face, buried] for a
 // zombie reveller, or the name of an enemy type or boss. layout places the chips,
@@ -36,14 +39,30 @@ const sections=[
   {stage:2,place:'Meridian Hall',art:'meridianHall',daylight:true,
     hint:'The meridian line runs right through the square.',
     layout:{gift:[70,242],red:[130,206],raised:[420,206],pie:[360,246]},
-    waves:[[[300,214,-1,true],[180,244,1,true]], ['flamingo',[-40,226,1],[520,206,-1]], ['magician']]}
+    waves:[[[300,214,-1,true],[180,244,1,true]], ['flamingo',[-40,226,1],[520,206,-1]], ['magician']]},
+  {stage:3,place:'The Sports Club',art:'sportsClub',hint:'The roadies’ flight cases roll. Jump them, then kick them.',
+    layout:{gift:[90,240],red:[210,206],raised:[300,206],pie:[410,244]},
+    waves:[[[320,226,-1,true]], ['roadieCase','roadieCase'], ['roadieCase',[-40,214,1],'bunting']]},
+  {stage:3,place:'The Rugby Club',art:'rugbyClub',daylight:true,grass:true,
+    hint:'Someone big is warming up on the pitch.',
+    layout:{gift:[70,214],red:[140,246],raised:[400,206],pie:[330,240]},
+    waves:[[[290,222,-1,true],[390,244,-1,true]], ['flamingo','flamingo',[-40,232,1]], ['rugbier']]},
+  {stage:3,place:'The Dunnings Pub Gate',art:'pubGate',hint:'Nearly there. The festival’s just through the gate.',
+    layout:{gift:[100,244],red:[200,212],raised:[290,206],pie:[420,236]},
+    waves:[[[300,222,-1,true],[400,244,-1,true]], ['deckchair','roadieCase',[-40,230,1]], ['bunting','flamingo','deckchair']]},
+  {stage:3,place:'The Dunnings Pub Garden',art:'pubGarden',grass:true,
+    hint:'The One-Man Band is on the lawn with the last of the gear.',
+    layout:{gift:[60,246],red:[120,212],raised:[430,206],pie:[250,248]},
+    waves:[[[280,226,-1,true],[380,206,-1,true],[200,246,1,true]], ['oneManBand']]}
 ];
 
 // Story panels, keyed by 'opening' (the briefing) and by boss.
 const storyPanelArt={
   opening:loadImage(assetUrl('../art/story-opening.webp')),
   bouncyCastle:loadImage(assetUrl('../art/story-snare.webp')),
-  magician:loadImage(assetUrl('../art/story-guitar.webp'))
+  magician:loadImage(assetUrl('../art/story-guitar.webp')),
+  rugbier:loadImage(assetUrl('../art/story-microphone.webp')),
+  oneManBand:loadImage(assetUrl('../art/story-keyboard.webp'))
 };
 const storyPanels={
   opening:{description:'Lizzy and George by the empty stage in the Dunnings pub garden, with instrument cases lying open.',
@@ -56,9 +75,16 @@ const storyPanels={
   bouncyCastle:{description:'Lizzy holds the red snare drum up high while George taps it, beside a flat, deflated bouncy castle.',
     line:'The snare drum’s back! The One-Man Band’s helpers still have the rest of the gear. Let’s keep going.'},
   magician:{description:'George plays the red electric guitar on the meridian line outside Meridian Hall while Lizzy cheers. The Magician’s legs stick out of his top hat.',
-    line:'The guitar’s back, right on the meridian line! Next, the microphone. I bet it’s down at the rugby club.'}
+    line:'The guitar’s back, right on the meridian line! Next, the microphone. I bet it’s down at the rugby club.'},
+  rugbier:{description:'Lizzy sings into the microphone on the rugby pitch while George cheers, as two teammates carry the Rugbier away.',
+    line:'The microphone! His teammates have carried him off. Only the keyboard left, and the One-Man Band has it. To the pub!'},
+  oneManBand:{description:'Lizzy and George carry the keyboard up the steps of the pub garden stage while the One-Man Band runs off and the crowd cheers.',
+    line:'He’s run off and left the keyboard! That’s all the gear back. Let’s get it on the stage, it’s nearly time for the headliner!'}
 };
 for(const [key,panel] of Object.entries(storyPanels))panel.art=storyPanelArt[key];
+// The Rugbier is stage 3's mid-boss, so the stage carries on after his panel.
+storyPanels.rugbier.next='The pub’s not far. Head right when you’re ready.';
+storyPanels.oneManBand.next='Take the keyboard to the stage. Head right.';
 
 const lastSection=()=>state.section===sections.length-1;
 const episode={
@@ -82,7 +108,7 @@ const episode={
       updateFinale(s,dt);
       return true;
     }
-    // The end of the stages built so far: walking on from the last screen goes to the pub.
+    // Walking on from the pub garden takes the gear to the stage for the finale.
     // This runs before the hero moves, so it catches them a few pixels before the
     // engine's own exit at x=458, which has no next screen to go to.
     if(lastSection()&&s.cleared&&s.phase==='fight'&&!s.victoryPause&&s.hero.x>=452){

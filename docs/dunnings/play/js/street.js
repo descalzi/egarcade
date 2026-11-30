@@ -7,6 +7,9 @@ const placeArt={
   letisGo:loadImage(assetUrl('../art/letisgo-street.webp')),
   eastCourt:loadImage(assetUrl('../art/east-court-approach.webp')),
   meridianHall:loadImage(assetUrl('../art/meridian-hall.webp')),
+  sportsClub:loadImage(assetUrl('../art/sports-club-approach.webp')),
+  rugbyClub:loadImage(assetUrl('../art/rugby-club.webp')),
+  pubGate:loadImage(assetUrl('../art/dunnings-pub-gate.webp')),
   pubGarden:loadImage(assetUrl('../art/dunnings-pub-garden.webp'))
 };
 // Flight case, chips, a full pint and a burger (the health pickup), 32x32 each.

@@ -1,6 +1,5 @@
-// The Dunnings Music Festival: the headliner on the pub garden stage. For now
-// this plays after the last stage built so far, as a preview of the finale; the
-// full finale comes with the One-Man Band.
+// The Dunnings Music Festival: with all the gear back, tonight's headliner plays
+// the pub garden stage to the crowd.
 const finaleCrowd=loadImage(assetUrl('../art/finale-crowd.webp'));
 // The pub and its sign on the left, the stage on the right (boards x 175-470).
 const finaleStage=loadImage(assetUrl('../art/dunnings-stage-finale.webp'));
@@ -24,8 +23,7 @@ function startFinale(s){
 function updateFinale(s,dt){
   s.time+=dt;
   if(s.time>=finaleLength){
-    const stage=sections[s.section].stage;
-    finishStory(s,'Stage '+stage+' is clear and '+bands[headliner].name+' played the pub garden. More of the festival is on its way.');
+    finishStory(s,'All the gear is back, and '+bands[headliner].name+' headlined the Dunnings Music Festival!');
   }
 }
 function drawFinale(g,s){
