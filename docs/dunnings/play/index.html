@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: https://cdn.buymeacoffee.com; connect-src https://cloudflareinsights.com">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17172b">
+<link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
+<meta name="description" content="Play The Dunnings Music Festival, a summer arcade adventure from EG Arcade.">
+<meta name="robots" content="noindex">
+<title>Play The Dunnings Music Festival | EG Arcade</title>
+<link rel="stylesheet" href="../../engine/cabinet.css">
+<link rel="stylesheet" href="dunnings.css">
+</head>
+<body>
+<a class="skip" href="#game">Skip to game</a>
+<header><div class="wrap"><a class="home-link" href="../../">EG Arcade</a></div></header>
+<main class="wrap" id="game" tabindex="-1">
+  <div class="title"><h1>The Dunnings Music Festival</h1><p class="location">East Grinstead</p></div>
+  <section id="character-select" class="character-select" aria-labelledby="character-heading">
+    <h2 id="character-heading"><span class="screen-reader-only">Choose your character</span><canvas class="pixel-text" data-pixel="SELECT HERO" aria-hidden="true"></canvas></h2>
+    <div class="character-options">
+      <button type="button" class="character-option pixel-control" data-hero="rust" disabled>
+        <canvas class="portrait" width="80" height="108" aria-hidden="true"></canvas><span class="screen-reader-only">Lizzy</span><canvas class="pixel-text" data-pixel="LIZZY" data-ink="#f4b49a" aria-hidden="true"></canvas>
+      </button>
+      <button type="button" class="character-option pixel-control" data-hero="teal" disabled>
+        <canvas class="portrait" width="80" height="108" aria-hidden="true"></canvas><span class="screen-reader-only">George</span><canvas class="pixel-text" data-pixel="GEORGE" data-ink="#a2e3d6" aria-hidden="true"></canvas>
+      </button>
+    </div>
+    <div class="sound-settings" role="group" aria-label="Sound settings">
+      <button type="button" class="pixel-control" data-sound="music" aria-pressed="true">Music on</button>
+      <button type="button" class="pixel-control" data-sound="fx" aria-pressed="true">FX on</button>
+    </div>
+    <button id="select-back" class="select-back pixel-control" type="button"><span class="screen-reader-only">Back</span><canvas class="pixel-text" data-pixel="BACK" aria-hidden="true"></canvas></button>
+  </section>
+  <div class="screen" hidden>
+    <div class="play-view">
+    <div class="stage">
+    <div class="immersive-tools" aria-label="Game menu">
+      <button id="mobile-pause" class="pixel-control" type="button"><span class="screen-reader-only">Pause</span><canvas class="pixel-text" data-pixel="PAUSE" aria-hidden="true"></canvas></button>
+      <button id="mobile-replay" class="pixel-control" type="button" hidden><span class="screen-reader-only">Play again</span><canvas class="pixel-text" data-pixel="PLAY AGAIN" aria-hidden="true"></canvas></button>
+      <button id="leave-full" class="pixel-control" type="button"><span class="screen-reader-only">Exit fullscreen</span><canvas class="pixel-text" data-pixel="EXIT FULLSCREEN" aria-hidden="true"></canvas></button>
+    </div>
+    <canvas id="screen" tabindex="-1" width="480" height="270" role="img"
+      aria-label="West Street on a summer evening.">This game requires a browser with Canvas support.</canvas>
+    <section id="mission-bubble" class="mission-bubble" role="dialog" aria-modal="true"
+      aria-labelledby="mission-speaker" aria-describedby="mission-text" hidden>
+      <img class="mission-art" id="mission-art" alt="">
+      <div class="mission-card">
+        <strong id="mission-speaker" class="mission-speaker"></strong>
+        <p id="mission-text" aria-live="polite" aria-atomic="true"></p>
+        <button id="mission-continue" class="mission-continue pixel-control" type="button" aria-describedby="mission-text">Continue</button>
+      </div>
+    </section>
+    <section id="game-over" class="game-over" role="dialog" aria-modal="true" aria-labelledby="game-over-title" hidden>
+      <div class="game-over-card pixel-panel">
+        <strong id="game-over-title" class="screen-reader-only">Game Over</strong>
+        <canvas class="pixel-text" data-pixel="GAME OVER" data-ink="#ffd7a3" aria-hidden="true"></canvas>
+        <div class="game-over-actions">
+          <button id="game-over-restart" class="pixel-control" type="button">Restart</button>
+          <button id="game-over-exit" class="pixel-control" type="button">Exit</button>
+        </div>
+      </div>
+    </section>
+    <button id="story-action" class="story-action pixel-control" type="button" hidden></button>
+    <section id="story-result" class="story-result" aria-labelledby="result-title" hidden>
+      <strong id="result-title">The festival is on!</strong>
+      <p id="result-score"></p>
+      <div class="story-result-actions">
+        <button id="result-replay" type="button" class="pixel-control">Play again</button>
+        <button id="result-exit" type="button" class="pixel-control">Exit</button>
+      </div>
+    </section>
+    <div id="touch" aria-label="Touch controls" hidden>
+      <div id="joystick" role="group" aria-label="Drag the joystick to move">
+        <span class="stick-knob" aria-hidden="true"></span>
+      </div>
+      <div class="touch-group">
+        <button type="button" class="arcade-button jump-button" data-key="Space"><span>Jump</span></button>
+        <button type="button" class="arcade-button attack-button" data-key="KeyJ"><span>Attack</span></button>
+      </div>
+    </div>
+    </div>
+    </div>
+    <div class="deck">
+      <div class="actions">
+        <button id="play" class="primary" type="button">Restart stage</button>
+        <button id="expand" hidden>Fullscreen</button>
+        <button id="pause" hidden>Pause</button>
+        <button id="style" hidden>Character selection</button>
+      </div>
+    </div>
+  </div>
+  <p id="status" class="status" role="status">Loading the encounter…</p>
+  <noscript>Enable JavaScript to play the encounter.</noscript>
+  <dl class="controls" aria-label="Keyboard controls" hidden>
+    <div><dt>Move</dt><dd><kbd>Arrow keys</kbd> or <kbd>W/A/S/D</kbd></dd></div>
+    <div><dt>Jump</dt><dd><kbd>Space</kbd></dd></div>
+    <div><dt>Attack</dt><dd><kbd>J / X</kbd> · jump-kick in air</dd></div>
+    <div><dt>Pause</dt><dd><kbd>Esc</kbd></dd></div>
+    <div><dt>Restart</dt><dd><kbd>R</kbd> · current stage</dd></div>
+  </dl>
+</main>
+<footer><div class="wrap">
+  <div class="footer-copy"><p><strong>East Grinstead Arcade</strong> · Free to play in your browser.</p>
+  <ul class="footer-links" aria-label="Contact and support"><li><a href="https://egarcade.co.uk/">egarcade.co.uk</a></li><li><a href="mailto:hello@egarcade.co.uk">hello@egarcade.co.uk</a></li></ul></div>
+  <div class="footer-support">
+    <a class="bmc-button" href="https://www.buymeacoffee.com/martindesc" target="_blank" rel="noopener"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" width="145" height="40" loading="lazy" alt="Buy Me a Coffee"></a>
+    <a class="footer-qr" href="https://www.buymeacoffee.com/martindesc" target="_blank" rel="noopener"><img src="../../media/buy-me-a-coffee-qr.png" width="96" height="96" loading="lazy" alt="QR code for Buy Me a Coffee"></a>
+  </div>
+</div></footer>
+<!-- The shared engine (see ENGINE.md), the heroes in summer clothes, then this episode. Order matters. -->
+<script src="../../engine/core.js"></script>
+<script src="../../engine/audio.js"></script>
+<script src="../../engine/input.js"></script>
+<script src="../../characters/heroes/heroes.js" data-outfit="summer"></script>
+<script src="../../engine/brawler.js"></script>
+<script src="../../engine/render.js"></script>
+<script src="js/music.js"></script>
+<script src="js/bands.js"></script>
+<script src="js/street.js"></script>
+<script src="js/enemies.js"></script>
+<script src="js/bosses.js"></script>
+<script src="js/finale.js"></script>
+<script src="js/episode.js"></script>
+<!-- TEMPORARY: ?test mode for playtesting. Remove before the final merge. -->
+<script src="js/test-mode.js"></script>
+<script src="../../engine/cabinet.js"></script>
+</body>
+</html>

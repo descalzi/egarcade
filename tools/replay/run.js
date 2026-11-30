@@ -1,4 +1,5 @@
-// Usage: node tools/replay/run.js <docsDir> <outFile> [desktop|touch]
+// Usage: node tools/replay/run.js <docsDir> <outFile> [desktop|touch] [page]
+// page is the play page under docs, play/ (The Big Reveal) by default.
 // Plays The Big Reveal end to end with a deterministic bot and records a trace:
 // a hash of every fourth frame, every Web Audio call, analytics page views and page state.
 // The bot refills hearts and nudges itself next to enemies when a section drags on,
@@ -7,7 +8,7 @@ const {chromium}=require('playwright');
 const {spawn}=require('child_process');
 const fs=require('fs');
 const path=require('path');
-const [docs,out,variant='desktop']=process.argv.slice(2);
+const [docs,out,variant='desktop',playPage='play/']=process.argv.slice(2);
 const port=8100+Math.floor(Math.random()*800);
 
 (async()=>{
@@ -23,7 +24,7 @@ const port=8100+Math.floor(Math.random()*800);
   page.on('requestfailed',r=>errors.push('requestfailed '+r.url()));
   page.on('response',r=>{if(r.status()>=400)errors.push('http '+r.status()+' '+r.url());});
   await page.addInitScript({path:path.join(__dirname,'init.js')});
-  await page.goto(`http://127.0.0.1:${port}/play/`);
+  await page.goto(`http://127.0.0.1:${port}/${playPage}`);
   await page.waitForFunction(()=>!document.querySelector('[data-hero="rust"]').disabled,null,{timeout:20000});
   await page.evaluate(()=>{
     const log=window.__log;
@@ -85,7 +86,7 @@ const port=8100+Math.floor(Math.random()*800);
       if(window.__cheat&&h.hearts<=2)h.hearts=5;
       if(!document.querySelector('#mission-bubble').hidden){hold([]);if(tick%45===0){send('keydown','Enter','Enter');send('keyup','Enter','Enter');}return;}
       if(!document.querySelector('#story-action').hidden){hold([]);if(tick%30===0){send('keydown','KeyJ');send('keyup','KeyJ');}return;}
-      if(['countdown','reveal','complete','gameOver'].includes(s.phase)||s.fuseAction){hold([]);return;}
+      if(['countdown','reveal','complete','gameOver','finale'].includes(s.phase)||s.fuseAction){hold([]);return;}
       if(window.__cheat&&sectionFrames>1500&&sectionFrames%300===0){
         const t=s.enemies.find(z=>z.hp>0&&z.rise!==-1&&(!z.boss||z.phase==='recover'));
         if(t){t.hp=Math.min(t.hp,1);h.x=Math.max(20,Math.min(460,t.x-22*(t.x>240?1:-1)));h.y=t.y;h.z=0;h.vz=0;}
@@ -104,6 +105,7 @@ const port=8100+Math.floor(Math.random()*800);
         else if(Math.sign(dx)!==h.face)keys.push(dx>0?'ArrowRight':'ArrowLeft');
         attack=Math.abs(dx)<want+14&&Math.abs(dy)<10&&t.rise!==-1;
       }else if(s.cleared){keys.push('ArrowRight');}
+      else if(s.bonus?.item){const dx=s.bonus.item.x-h.x,dy=s.bonus.item.y-h.y;if(Math.abs(dx)>4)keys.push(dx>0?'ArrowRight':'ArrowLeft');if(Math.abs(dy)>3)keys.push(dy>0?'ArrowDown':'ArrowUp');}
       else if(s.bonus){if(tick%40===0){send('keydown','Space');send('keyup','Space');}if(tick%40===8){send('keydown','KeyJ');send('keyup','KeyJ');}}
       else{keys.push('ArrowRight');}
       if(keys.some(k=>k==='ArrowLeft'||k==='ArrowRight')&&h.x===window.__lastX&&!h.swing)window.__stall=(window.__stall||0)+1;else window.__stall=0;

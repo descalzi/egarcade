@@ -8,17 +8,22 @@
 //   hero-pickup.png    2 cells of 76x70 in one row: Lizzy, George crouching for a pickup
 //   hero-select.png    2 cells of 80x108 in one row: Lizzy, George portraits
 // The feet sit on the bottom edge of each cell.
+//
+// An episode can dress them differently: data-outfit="summer" on this script's tag
+// loads the same sheets from summer/ instead.
+const heroOutfit=document.currentScript.dataset.outfit;
+const heroSheet=file=>assetUrl(heroOutfit?heroOutfit+'/'+file:file);
 const heroes={
   rust:{name:'Lizzy',row:0},
   teal:{name:'George',row:1}
 };
 const heroNames=Object.fromEntries(Object.entries(heroes).map(([look,hero])=>[look,hero.name]));
-const heroPoses=loadImage(assetUrl('hero-poses.png'));
-const heroMoves=loadImage(assetUrl('hero-moves.png'));
-const heroJump=loadImage(assetUrl('hero-jump.png'));
-const heroKickPrep=loadImage(assetUrl('hero-kick-prep.png'));
-const heroPickup=loadImage(assetUrl('hero-pickup.png'));
-const selectPoses=loadImage(assetUrl('hero-select.png'));
+const heroPoses=loadImage(heroSheet('hero-poses.png'));
+const heroMoves=loadImage(heroSheet('hero-moves.png'));
+const heroJump=loadImage(heroSheet('hero-jump.png'));
+const heroKickPrep=loadImage(heroSheet('hero-kick-prep.png'));
+const heroPickup=loadImage(heroSheet('hero-pickup.png'));
+const selectPoses=loadImage(heroSheet('hero-select.png'));
 const walkCycle=[0,1,2,1];
 
 // Draws a hero standing on the pavement, or on a crate `support` pixels high.

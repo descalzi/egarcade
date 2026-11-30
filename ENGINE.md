@@ -48,7 +48,7 @@ An episode is a play page with the same markup as `docs/play/index.html` (the ca
 
 ### Globals
 
-- `sections`: the screens of pavement, in order. Each has `stage`, `place`, `hint`, `art`, `waves`, and optionally `layout` (positions of the present, red crate, raised gold crate and health pickup) and `scenery` (kickable props). A wave is a list of entries: `[x, y, face, buried]` for the episode's street enemy, or the name of an enemy type or boss.
+- `sections`: the screens of pavement, in order. Each has `stage`, `place`, `hint`, `art`, `waves`, and optionally `layout` (positions of the present, red crate, raised gold crate and health pickup) `scenery` (kickable props) and `goldGift: false` (the raised crate on a stage's first screen holds an ordinary present instead of the gold one). A wave is a list of entries: `[x, y, face, buried]` for the episode's street enemy, or the name of an enemy type or boss.
 - `props`: a sheet of four 32x32 cells: crate, present, gold present, health pickup. The Big Reveal's are a crate, presents and a mince pie. Episode 2 could use a crate, chips, a full pint and a burger.
 - `episode`: text, art and hooks (below).
 
@@ -94,10 +94,13 @@ When the story ends, the episode calls `finishStory(state, message)`. That shows
 2. In the copied `index.html`, change the title, description, the result card text and the episode stylesheet. Leave the engine and heroes script paths pointing at the shared files (`../../engine/…` from the deeper folder).
 3. Replace the files in `js/` and `art/` with the festival's: sections and story panels, the pub garden scenes, `props.png` (crate, chips, full pint, burger), the festival enemies, the four bosses, the instrument posters and the music.
 4. Reuse `drawHero` and the hero sheets as they are. New hero poses, such as holding an instrument, go in `characters/heroes/` as new sheets with the same two rows.
+5. To dress the heroes differently, put a full set of their sheets, with the same names, in a folder under `characters/heroes/` and name it on the script tag. The Dunnings Music Festival loads `characters/heroes/summer/` with `<script src="../../characters/heroes/heroes.js" data-outfit="summer"></script>`.
+
+The Dunnings Music Festival lives in `docs/dunnings/play/`.
 
 ## Checking that The Big Reveal still plays the same
 
-`tools/replay/` plays the whole episode with a scripted bot on a fixed clock. It records every frame, every Web Audio call, the analytics page views and the page state. Run it on a copy of `main` and on your branch, then compare the two recordings. See `tools/replay/README.md`.
+`tools/replay/` plays the whole episode with a scripted bot on a fixed clock. It records every frame, every Web Audio call, the analytics page views and the page state. Run it on a copy of `main` and on your branch, then compare the two recordings. See `tools/replay/README.md`. Pass a play page as the fourth argument, such as `dunnings/play/`, to play another episode with the same bot.
 
 ## Hosting
 

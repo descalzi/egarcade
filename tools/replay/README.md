@@ -16,6 +16,14 @@ diff before.txt after.txt
 
 Run it with `touch` as well to cover the phone layout and fullscreen.
 
+A fourth argument picks another episode's play page under `docs`, for example a smoke test of The Dunnings Music Festival:
+
+```sh
+node tools/replay/run.js docs dunnings.txt desktop dunnings/play/
+```
+
+The bot plays each episode through to its result card. It walks to an instrument a boss drops, so the festival's stages finish too.
+
 A few lines are expected to differ when code moves around:
 
 - `SELECTBG` is the length of the character screen's background style, which changes if the image moves from inline data to a file.
