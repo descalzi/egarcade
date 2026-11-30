@@ -128,6 +128,8 @@ Location references include John Baker’s [West Street photograph](https://www.
 
 `budgins-corner.webp` is an additional 480 × 270 gameplay background with a fictional green corner shop, Victorian terraces and a clear foreground lane.
 
+`letisgo-street.webp` is a 480 × 270 gameplay background with the LetisGo Italian restaurant, a burger shop and a stone church along an English terrace.
+
 The recovery posters show what happened after each boss. The recovered instruments appear in those posters and in the finale’s band art. The story renderer supplies the caption.
 
 Location references include the Town Council’s [East Court Grounds](https://www.eastgrinstead.gov.uk/east-court/grounds/), the [East Grinstead Sports Club site](https://egsc.org.uk/), and the supplied Old Dunnings Mill frontage and garden photos. The backgrounds adapt those views to leave room for a side-scrolling fight.
