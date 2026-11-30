@@ -126,6 +126,10 @@ Location references include John Baker’s [West Street photograph](https://www.
 | 3 | `sports-club-approach.webp` | `rugby-club.webp` | `story-microphone.webp` |
 | 4 | `dunnings-pub-gate.webp` | `dunnings-pub-garden.webp` | `story-keyboard.webp` |
 
+`budgins-corner.webp` is an additional 480 × 270 gameplay background with a fictional green corner shop, Victorian terraces and a clear foreground lane.
+
+`letisgo-street.webp` is a 480 × 270 gameplay background with the LetisGo Italian restaurant, a burger shop and a stone church along an English terrace.
+
 The recovery posters show what happened after each boss. The recovered instruments appear in those posters and in the finale’s band art. The story renderer supplies the caption.
 
 Location references include the Town Council’s [East Court Grounds](https://www.eastgrinstead.gov.uk/east-court/grounds/), the [East Grinstead Sports Club site](https://egsc.org.uk/), and the supplied Old Dunnings Mill frontage and garden photos. The backgrounds adapt those views to leave room for a side-scrolling fight.
@@ -144,6 +148,10 @@ The transparent enemy sheets use one row of 76 × 60 cells. Read poses from left
 `ice-cream-bonus.png` is a transparent 40 × 40 pickup for the 750-point bonus.
 
 ## Finale and launch art
+
+`dunnings-stage-finale.webp` is a 480 × 270 view for the final performance. The Dunnings pub and sign occupy the left third. The stage occupies the right two thirds, with boards spanning approximately x = 175–470 and y = 160–205. The wooden front face ends at y = 222, where the lawn begins. The wider `dunnings-pub-garden.webp` is the gameplay arena.
+
+A tested starting layout places the musicians’ centres at x = 221, 290, 359 and 428 and their feet at y = 187, 194, 199 and 194. Draw each 96 × 96 cell at 76 × 76 to space the four performers across the deck. The performer sheets share the same cell size and baseline across all four bands. Place the audience along the lawn and clip any figures that extend past the bottom of the frame.
 
 Both finale sheets use transparent 96 × 96 cells. Each row is a separate four-frame loop.
 
