@@ -1,10 +1,13 @@
 // The Dunnings Music Festival: the enemies. Zombie revellers crawl up out of the
-// ground, and deckchairs snap shut on anyone who stands too close for too long.
+// ground, deckchairs snap shut on anyone who stands too close for too long,
+// bunting slithers along the lanes and dashes, and inflatable flamingos bounce.
 const revellerMoves=loadImage(assetUrl('../art/reveller-zombie.png'));
 const revellerRise=loadImage(assetUrl('../art/reveller-zombie-rise.png'));
 const revellerHurt=loadImage(assetUrl('../art/reveller-zombie-hurt.png'));
 const revellerSink=loadImage(assetUrl('../art/reveller-zombie-sink.png'));
 const deckchairMoves=loadImage(assetUrl('../art/deckchair-enemy.png'));
+const buntingMoves=loadImage(assetUrl('../art/bunting-snake-enemy.png'));
+const flamingoMoves=loadImage(assetUrl('../art/inflatable-flamingo-enemy.png'));
 // The festival enemy sheets stand their feet 2 pixels above the bottom of each cell.
 const festivalFeet=58;
 
@@ -265,5 +268,216 @@ enemyTypes.deckchair={
     }
     z.near=0;
     if(z.hp<=0)playSound('deckchairBreak');
+  }
+};
+
+// Enemies that walk on from the edge of the screen come from alternate sides.
+function sideSpawn(index,lanes){
+  const left=index%2===1;
+  return {x:left?-30:510,y:lanes[index%lanes.length],face:left?1:-1};
+}
+
+// Bunting snakes slither towards your lane. Once lined up, one coils, then dashes
+// straight along the lane. Step out of the lane or jump over it, then hit it
+// while it lies still.
+const buntingCoilTime=.45;
+const buntingDashSpeed=270;
+const buntingDashTime=.62;
+const buntingRest=.8;
+const buntingDefeat=.6;
+// Once a walk-on enemy is on screen, it stays where the hero can reach it.
+function onScreenLimits(z){
+  if(z.x>24&&z.x<456)z.entered=true;
+  return z.entered?[24,456]:[-60,540];
+}
+function updateBunting(s,z,dt){
+  const h=s.hero;
+  const [minX,maxX]=onScreenLimits(z);
+  z.time=Math.max(0,z.time-dt);
+  z.stun=Math.max(0,z.stun-dt);
+  z.tell=z.phase==='coil'?z.time:0;
+  if(z.phase==='coil'){
+    if(!z.time){
+      z.phase='dash';
+      z.time=buntingDashTime;
+      playSound('buntingDash');
+    }
+    return;
+  }
+  if(z.phase==='dash'){
+    const start=z.x;
+    z.x=clamp(z.x+z.face*buntingDashSpeed*dt,minX,maxX);
+    const swept=h.x>=Math.min(start,z.x)-14&&h.x<=Math.max(start,z.x)+14;
+    if(swept&&Math.abs(h.y-z.y)<10&&h.z<12&&!h.immune&&!z.struck){
+      z.struck=true;
+      hurtHero(s,z.face);
+    }
+    if(!z.time||z.x<=minX||z.x>=maxX){
+      z.phase='rest';
+      z.time=buntingRest;
+      z.struck=false;
+    }
+    return;
+  }
+  if(z.phase==='rest'||z.stun){
+    if(!z.time&&!z.stun)z.phase='slither';
+    return;
+  }
+  const dx=h.x-z.x,dy=h.y-z.y;
+  if(Math.abs(dy)<6&&Math.abs(dx)<170&&Math.abs(dx)>30&&z.x>10&&z.x<470){
+    z.face=dx<0?-1:1;
+    z.phase='coil';
+    z.time=buntingCoilTime;
+    playSound('buntingRustle');
+    return;
+  }
+  // Once on screen, it keeps some distance while it lines up, so the dash has room.
+  const step=z.entered&&Math.abs(dx)<70?-Math.sign(dx||1)*30*dt:clamp(dx,-48*dt,48*dt);
+  if(Math.abs(dx)>4)z.face=Math.sign(dx);
+  const before=z.x;
+  moveOnPavement(z,s.solids,step,clamp(dy,-46*dt,46*dt),minX,maxX);
+  // Blocked by a flight case: slither round it.
+  if(Math.abs(step)>.1&&z.x===before&&z.x>minX&&z.x<maxX){
+    moveOnPavement(z,s.solids,0,(z.y>222?-1:1)*46*dt,minX,maxX);
+  }
+  z.stride+=dt;
+}
+function drawBunting(g,z){
+  let pose=Math.floor(z.stride*6)%2;
+  if(z.hp<=0)pose=3;
+  else if(z.phase==='dash')pose=2;
+  else if(z.phase==='coil'||z.phase==='rest')pose=0;
+  const shake=z.phase==='coil'&&!reducedMotion.matches?Math.round(Math.sin(clock*60)):0;
+  groundShadow(g,z.x,z.y,z.phase==='dash'?44:32);
+  g.save();
+  g.translate(Math.round(z.x)+shake,Math.round(z.y));
+  g.scale(z.face,1);
+  if(z.hp<=0)g.globalAlpha=Math.min(1,z.sink/.25);
+  sprite(g,buntingMoves,pose,0,76,60,-38,-festivalFeet);
+  g.restore();
+}
+enemyTypes.bunting={
+  spawn(index){
+    if(index===0)status.textContent='The bunting’s come loose, and it bites!';
+    return {kind:'bunting',...sideSpawn(index,[222,244,206]),hp:2,
+      phase:'slither',time:0,stride:index*.3,stun:0,tell:0,shove:0,sink:0,rise:null};
+  },
+  update:updateBunting,
+  draw:drawBunting,
+  points:150,
+  defeatTime:buntingDefeat,
+  onHit(z){
+    if(z.phase==='coil'){
+      z.phase='rest';
+      z.time=.5;
+    }
+    if(z.hp<=0)playSound('buntingTangle');
+  }
+};
+
+// Inflatable flamingos hop after you. When close, one crouches and springs onto
+// the spot you were standing on: watch for its shadow. Hit it and it squashes,
+// then bounces back up tall.
+const flamingoTell=.45;
+const flamingoLeap=.56;
+const flamingoRest=.7;
+const flamingoDefeat=.8;
+function updateFlamingo(s,z,dt){
+  const h=s.hero;
+  z.time=Math.max(0,z.time-dt);
+  z.stun=Math.max(0,z.stun-dt);
+  z.rebound=Math.max(0,z.rebound-dt);
+  z.tell=z.phase==='crouch'?z.time:0;
+  if(z.phase==='crouch'){
+    if(!z.time){
+      z.phase='leap';
+      z.time=flamingoLeap;
+      z.fromX=z.x;
+      z.fromY=z.y;
+      z.toX=clamp(h.x,20,460);
+      z.toY=h.y;
+      z.face=h.x<z.x?-1:1;
+      playSound('flamingoBoing');
+    }
+    return;
+  }
+  if(z.phase==='leap'){
+    const progress=1-z.time/flamingoLeap;
+    z.x=z.fromX+(z.toX-z.fromX)*progress;
+    z.y=z.fromY+(z.toY-z.fromY)*progress;
+    z.z=Math.sin(Math.PI*progress)*34;
+    if(z.time)return;
+    z.z=0;
+    effect(s,'stomp',z.x,z.y);
+    playSound('flamingoLand');
+    if(((h.x-z.x)/26)**2+((h.y-z.y)/11)**2<1&&h.z<14&&!h.immune)hurtHero(s,h.x<z.x?-1:1);
+    z.phase='rest';
+    z.time=flamingoRest;
+    return;
+  }
+  if(z.phase==='rest'||z.stun){
+    if(!z.time&&!z.stun)z.phase='hop';
+    return;
+  }
+  const dx=h.x-z.x,dy=h.y-z.y;
+  if(Math.abs(dx)<70&&Math.abs(dy)<26&&z.x>20&&z.x<460){
+    z.face=dx<0?-1:1;
+    z.phase='crouch';
+    z.time=flamingoTell;
+    playSound('flamingoSqueak');
+    return;
+  }
+  z.hop=(z.hop+dt)%.5;
+  if(Math.abs(dx)>6)z.face=Math.sign(dx);
+  if(z.hop<.26)moveOnPavement(z,s.solids,clamp(dx,-62*dt,62*dt),clamp(dy,-36*dt,36*dt),...onScreenLimits(z));
+}
+function drawFlamingo(g,z){
+  let pose=0,lift=0;
+  if(z.hp<=0)pose=4;
+  else if(z.rebound>.18)pose=2;
+  else if(z.rebound>0)pose=3;
+  else if(z.phase==='crouch')pose=2;
+  else if(z.phase==='leap'){
+    pose=1;
+    lift=Math.round(z.z);
+  }else if(z.phase==='hop'&&z.hop<.26){
+    pose=1;
+    lift=Math.round(Math.sin(Math.PI*z.hop/.26)*5);
+  }
+  if(z.phase==='leap'&&z.hp>0){
+    // Its landing shadow grows on the spot it will land on.
+    const progress=1-z.time/flamingoLeap;
+    g.save();
+    g.globalAlpha=.25+.3*progress;
+    groundShadow(g,z.toX,z.toY,18+12*progress);
+    g.restore();
+  }else groundShadow(g,z.x,z.y,lift>3?18:26);
+  g.save();
+  g.translate(Math.round(z.x),Math.round(z.y)-lift);
+  g.scale(z.face,1);
+  if(z.hp<=0)g.globalAlpha=Math.min(1,z.sink/.3);
+  // The sheet's hop cell already sits 5 pixels up; lift does that job here.
+  sprite(g,flamingoMoves,pose,0,76,60,-38,-festivalFeet+(pose===1?5:0));
+  g.restore();
+}
+enemyTypes.flamingo={
+  spawn(index){
+    if(index===0)status.textContent='The inflatable flamingos are loose!';
+    return {kind:'flamingo',...sideSpawn(index,[214,238,226]),z:0,hp:3,
+      phase:'hop',time:0,hop:index*.17,rebound:0,stride:0,stun:0,tell:0,shove:0,sink:0,rise:null};
+  },
+  update:updateFlamingo,
+  draw:drawFlamingo,
+  points:150,
+  defeatTime:flamingoDefeat,
+  // It can't be hit in mid-air.
+  dodges:z=>z.phase==='leap',
+  onHit(z){
+    z.rebound=.36;
+    if(z.phase==='crouch'){
+      z.phase='rest';
+      z.time=.45;
+    }
+    playSound(z.hp<=0?'flamingoPop':'flamingoSqueak');
   }
 };

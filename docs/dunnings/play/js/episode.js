@@ -2,8 +2,10 @@
 // what happens in each, the story panels, and the hooks the engine calls (see
 // ENGINE.md).
 //
-// Stage 1 so far: West Street, Sunnyside Corner, then the Bouncy Castle at Sunnyside
+// Stage 1: West Street, Sunnyside Corner, then the Bouncy Castle at Sunnyside
 // Recreation Ground, which has the snare drum.
+// Stage 2: LetisGo, East Court, then the Magician on the meridian line outside
+// Meridian Hall, who has the guitar.
 
 // Each section is one screen. A wave lists enemies: [x, y, face, buried] for a
 // zombie reveller, or the name of an enemy type or boss. layout places the chips,
@@ -24,13 +26,24 @@ const sections=[
   {stage:1,place:'Sunnyside Recreation Ground',art:'sunnyside',daylight:true,grass:true,
     hint:'Something big and bouncy is waiting on the field.',
     layout:{gift:[82,240],red:[260,236],raised:[160,203],pie:[420,214]},
-    waves:[[[300,222,-1,true],[397,242,-1,true]], ['deckchair','deckchair',[-40,226,1]], ['bouncyCastle']]}
+    waves:[[[300,222,-1,true],[397,242,-1,true]], ['deckchair','deckchair',[-40,226,1]], ['bouncyCastle']]},
+  {stage:2,place:'LetisGo',art:'letisGo',hint:'Watch the bunting: it dashes along the lanes.',
+    layout:{gift:[90,236],red:[170,246],raised:[250,208],pie:[400,214]},
+    waves:[[[330,224,-1,true]], ['bunting','bunting'], [[-40,214,1],'bunting',[520,244,-1]]]},
+  {stage:2,place:'East Court',art:'eastCourt',hint:'Mind the inflatable flamingos’ shadows.',
+    layout:{gift:[110,212],red:[300,246],raised:[380,206],pie:[200,240]},
+    waves:[[[280,230,-1,true],[400,214,-1,true]], ['flamingo','flamingo'], ['deckchair','flamingo','bunting']]},
+  {stage:2,place:'Meridian Hall',art:'meridianHall',daylight:true,
+    hint:'The meridian line runs right through the square.',
+    layout:{gift:[70,242],red:[130,206],raised:[420,206],pie:[360,246]},
+    waves:[[[300,214,-1,true],[180,244,1,true]], ['flamingo',[-40,226,1],[520,206,-1]], ['magician']]}
 ];
 
 // Story panels, keyed by 'opening' (the briefing) and by boss.
 const storyPanelArt={
   opening:loadImage(assetUrl('../art/story-opening.webp')),
-  bouncyCastle:loadImage(assetUrl('../art/story-snare.webp'))
+  bouncyCastle:loadImage(assetUrl('../art/story-snare.webp')),
+  magician:loadImage(assetUrl('../art/story-guitar.webp'))
 };
 const storyPanels={
   opening:{description:'Lizzy and George by the empty stage in the Dunnings pub garden, with instrument cases lying open.',
@@ -41,7 +54,9 @@ const storyPanels={
         'Let’s get everything back before the first song.';
     }},
   bouncyCastle:{description:'Lizzy holds the red snare drum up high while George taps it, beside a flat, deflated bouncy castle.',
-    line:'The snare drum’s back! The One-Man Band’s helpers still have the rest of the gear. Let’s keep going.'}
+    line:'The snare drum’s back! The One-Man Band’s helpers still have the rest of the gear. Let’s keep going.'},
+  magician:{description:'George plays the red electric guitar on the meridian line outside Meridian Hall while Lizzy cheers. The Magician’s legs stick out of his top hat.',
+    line:'The guitar’s back, right on the meridian line! Next, the microphone. I bet it’s down at the rugby club.'}
 };
 for(const [key,panel] of Object.entries(storyPanels))panel.art=storyPanelArt[key];
 
@@ -67,7 +82,7 @@ const episode={
       updateFinale(s,dt);
       return true;
     }
-    // The end of the stage 1 slice: walking on from the last screen goes to the pub.
+    // The end of the stages built so far: walking on from the last screen goes to the pub.
     // This runs before the hero moves, so it catches them a few pixels before the
     // engine's own exit at x=458, which has no next screen to go to.
     if(lastSection()&&s.cleared&&s.phase==='fight'&&!s.victoryPause&&s.hero.x>=452){

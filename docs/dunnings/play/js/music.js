@@ -38,6 +38,30 @@ Object.assign(soundCues,{
     }
     r(.4,.22,1500,.4,800,.002);
   },
+  // Bunting rustles as it coils, whips along the lane, and tangles in a knot.
+  buntingRustle(n,r){r(0,.32,4200,.12,2600,.02);r(.12,.2,5200,.08,3800,.01);},
+  buntingDash(n,r){r(0,.3,1800,.2,5200,.01);n(0,.12,520,.06,'triangle',900);},
+  buntingTangle(n,r){r(0,.12,3000,.18,1400,.004);r(.1,.18,2200,.14,900,.006);n(.04,.2,330,.08,'triangle',180);},
+  // Inflatable flamingos squeak, boing and pop.
+  flamingoSqueak(n){n(0,.14,900,.1,'square',1300);n(.02,.1,1800,.04,'sine',2400);},
+  flamingoBoing(n){n(0,.3,180,.22,'sine',620);n(0,.22,360,.06,'triangle',1100);},
+  flamingoLand(n,r){n(0,.2,140,.3,'sine',70);r(0,.08,600,.18,240,.004);},
+  flamingoPop(n,r,v){r(0,.06,3200,.4,1500,.001);v(.04,.5,180,90,700,300,.18);},
+  // The Magician: a riffle of cards, a flick, a puff of smoke, a sparkle, a sad trombone.
+  cardFan(n,r){for(let i=0;i<7;i++)r(i*.035,.03,5200,.12,4200,.002);},
+  cardThrow(n,r){r(0,.12,6000,.16,2600,.004);n(0,.1,880,.05,'triangle',1400);},
+  cardHit(n,r){r(0,.06,4000,.24,1800,.002);},
+  magicPoof(n,r){r(0,.4,900,.3,260,.01);n(0,.3,300,.08,'sine',120);},
+  magicAppear(n){[84,88,91,96].forEach((m,i)=>n(i*.05,.16,hz(m),.07,'sine'));},
+  magicianOops(n,r,v){
+    [[0,63],[.32,62],[.64,61]].forEach(([at,m])=>v(at,.3,hz(m-12),hz(m-12)*.97,600,500,.16));
+    v(.96,.75,hz(48),hz(46),600,320,.18);
+  },
+  guitarTwang(n){[52,57,62,67,71,76].forEach((m,i)=>n(i*.018,.6,hz(m),.05,'sawtooth'));},
+  guitarFound(n){
+    [[0,[52,59,64,68,71,76]],[.22,[57,64,69,73,76]]].forEach(([at,chord])=>
+      chord.forEach((m,i)=>{n(at+i*.014,.5,hz(m),.045,'sawtooth');n(at+i*.014,.4,hz(m+12),.02,'triangle');}));
+  },
   // The crowd cheers when a boss goes down.
   cheer(n,r){
     for(let i=0;i<6;i++)r(i*.04,.9-i*.08,900+i*230,.1,1300+i*160,.08);
@@ -121,6 +145,39 @@ Object.assign(musicTracks,{
     if(beat%4===2)tone(musicBus,at,.16,260,.14,'sine',140);
     hiHat(musicBus,at,.03,beat%2?.1:.05);
     if(beat===14)tone(musicBus,at,.24,120,.16,'sine',480);
+  }}
+});
+
+// The Magician's fight theme: a sly, swinging show tune in E minor with
+// pizzicato bass, a music-box lead and a "ta-da" at the end of each round.
+const magicBass=[40,47,40,47, 45,52,45,52, 42,49,47,46, 40,47,47,35];
+const magicLead=[
+  76,0,75,76,0,79,0,76, 74,0,72,74,0,71,0,0,
+  72,0,71,72,0,76,0,72, 71,0,69,68,0,69,71,0,
+  76,0,75,76,0,79,0,83, 81,0,79,78,0,76,0,0,
+  72,0,71,69,0,68,0,71, 76,0,0,0,0,0,0,0
+];
+Object.assign(musicTracks,{
+  magicianFight:{bpm:136,gain:.8,play(step,at,note){
+    const beat=step%8,form=step%64;
+    if(step%2===0){
+      const bass=magicBass[Math.floor(step/2)%16];
+      note(.12,hz(bass),.16,'triangle');
+      synth(musicBus,at,.1,hz(bass),.1,'square',700,200,0,.003);
+    }
+    if(beat===2||beat===6){
+      const root=magicBass[Math.floor(step/2)%16]+12;
+      for(const interval of [12,15,19])note(.07,hz(root+interval),.035,'square');
+    }
+    const lead=magicLead[form];
+    if(lead){
+      note(.2,hz(lead+12),.07,'sine');
+      note(.14,hz(lead+24),.025,'sine');
+    }
+    if(form===56)for(const m of [64,67,71,76])note(.6,hz(m),.04,'sawtooth');
+    if(beat===0)kickDrum(musicBus,at,.42);
+    if(beat===4)rustle(musicBus,at,.09,1900,.12,1300,.003);
+    if(beat%2===1)hiHat(musicBus,at,.03,.06);
   }}
 });
 
