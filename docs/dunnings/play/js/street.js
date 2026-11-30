@@ -2,7 +2,7 @@
 // Each background is a 480x270 scene with the walkable ground at the bottom.
 const placeArt={
   westStreet:loadImage(assetUrl('../art/west-street.webp')),
-  budgins:loadImage(assetUrl('../art/budgins-corner.webp')),
+  sunnysideCorner:loadImage(assetUrl('../art/sunnyside-corner.webp')),
   sunnyside:loadImage(assetUrl('../art/sunnyside-recreation-ground.webp')),
   pubGarden:loadImage(assetUrl('../art/dunnings-pub-garden.webp'))
 };
@@ -42,7 +42,7 @@ function drawPlace(g,s){
   if(sections[s.section].daylight)drawDusk(g,duskTint);
 }
 
-// The post box outside Budgins. Kick it enough and a 99 ice cream pops out.
+// The post box outside the Sunnyside corner shop. Kick it enough and a 99 ice cream pops out.
 // When someone walks behind it, the box is drawn again over them from the scene.
 const postBoxOutline=[[185,198],[185,153],[188,150],[196,148],[204,150],[208,153],[208,198]];
 function drawPostBox(g){
@@ -51,7 +51,7 @@ function drawPostBox(g){
   postBoxOutline.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));
   g.closePath();
   g.clip();
-  g.drawImage(placeArt.budgins,0,0,480,270);
+  g.drawImage(placeArt.sunnysideCorner,0,0,480,270);
   g.restore();
 }
 function drawIceCream(g,item){
