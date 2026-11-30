@@ -1,6 +1,6 @@
 // TEMPORARY playtest helpers, only active with ?test in the address. Remove this
 // file and its script tag before the final merge.
-//   N  next screen          B  skip to the boss
+//   N  next screen          B  skip to the next boss
 //   K  beat everything on screen
 //   F  play the finale with the next band (disco, rock, jazz, oompah)
 //   T  try the dusk tint on daytime scenes (off, light, strong)
@@ -13,7 +13,9 @@ if(new URLSearchParams(location.search).has('test')){
     if(event.code==='KeyN'&&s.section+1<sections.length){
       enterSection(s.section+1,5,s.score,s.score);
     }else if(event.code==='KeyB'){
-      const target=sections.findIndex(section=>section.waves.some(wave=>wave.some(entry=>bosses[entry])));
+      const hasBoss=section=>section.waves.some(wave=>wave.some(entry=>bosses[entry]));
+      const bossHere=s.enemies.some(enemy=>enemy.boss);
+      const target=sections.findIndex((section,index)=>(bossHere?index>s.section:index>=s.section)&&hasBoss(section));
       if(target<0)return;
       if(state.section!==target)enterSection(target,5,s.score,s.score);
       const waves=sections[target].waves;
