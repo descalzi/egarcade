@@ -27,11 +27,11 @@ const storyPanelArt={
 };
 const storyPanels={
   opening:{description:'Lizzy and George by the empty stage in the Dunnings pub garden, with instrument cases lying open.',
-    // Tonight's headliner is picked when the briefing opens, once per play.
+    // Tonight's headliner is picked here, once per play, but kept secret until the finale.
     get line(){
-      const band=bands[pickHeadliner()].name;
-      return 'The One-Man Band stole the whole line-up’s gear, and tonight’s headliner is '+band+
-        '! Let’s get everything back before the first song.';
+      pickHeadliner();
+      return 'The One-Man Band stole the whole line-up’s gear, and tonight’s headliner is… a surprise! '+
+        'Let’s get everything back before the first song.';
     }},
   bouncyCastle:{description:'Lizzy holds the red snare drum up high while George taps it, beside a flat, deflated bouncy castle.',
     line:'The snare drum’s back! The One-Man Band’s helpers still have the rest of the gear. Let’s keep going.'}
