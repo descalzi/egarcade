@@ -2,11 +2,13 @@
 // Each background is a 480x270 scene with the walkable ground at the bottom.
 const placeArt={
   westStreet:loadImage(assetUrl('../art/west-street.webp')),
+  budgins:loadImage(assetUrl('../art/budgins-corner.webp')),
   sunnyside:loadImage(assetUrl('../art/sunnyside-recreation-ground.webp')),
   pubGarden:loadImage(assetUrl('../art/dunnings-pub-garden.webp'))
 };
 // Flight case, chips, a full pint and a burger (the health pickup), 32x32 each.
 const props=loadImage(assetUrl('../art/festival-props.png'));
+const iceCream=loadImage(assetUrl('../art/ice-cream-bonus.png'));
 
 // Scenes painted in daylight can be warmed towards dusk, to match the evening
 // story. Off until Martin has tried both in play.
@@ -39,3 +41,31 @@ function drawPlace(g,s){
   g.drawImage(placeArt[art],0,0,480,270);
   if(sections[s.section].daylight)drawDusk(g,duskTint);
 }
+
+// The post box outside Budgins. Kick it enough and a 99 ice cream pops out.
+// When someone walks behind it, the box is drawn again over them from the scene.
+const postBoxOutline=[[185,198],[185,153],[188,150],[196,148],[204,150],[208,153],[208,198]];
+function drawPostBox(g){
+  g.save();
+  g.beginPath();
+  postBoxOutline.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));
+  g.closePath();
+  g.clip();
+  g.drawImage(placeArt.budgins,0,0,480,270);
+  g.restore();
+}
+function drawIceCream(g,item){
+  const t=1-item.drop/rewardDropTime;
+  const x=item.fromX+(item.x-item.fromX)*t;
+  const hop=reducedMotion.matches?0:Math.sin(Math.PI*t)*22;
+  const y=item.fromY+(item.y-item.fromY)*t-hop;
+  if(t>.5)groundShadow(g,x,item.y,12);
+  g.drawImage(iceCream,Math.round(x-20),Math.round(y-38));
+}
+sceneryTypes.postBox={
+  hitSound:'post',
+  reward:(prop,side)=>({kind:'iceCream',points:prop.reward,x:clamp(prop.x+side*30,30,450),y:prop.y+14,height:0,
+    fromX:prop.x,fromY:prop.y-30,drop:rewardDropTime}),
+  draw:g=>drawPostBox(g)
+};
+rewards.iceCream={name:'Ice cream',sound:'iceCream',draw:drawIceCream};

@@ -2,8 +2,8 @@
 // what happens in each, the story panels, and the hooks the engine calls (see
 // ENGINE.md).
 //
-// Stage 1 so far: West Street, then the Bouncy Castle at Sunnyside Recreation
-// Ground, which has the snare drum.
+// Stage 1 so far: West Street, Budgins Corner, then the Bouncy Castle at Sunnyside
+// Recreation Ground, which has the snare drum.
 
 // Each section is one screen. A wave lists enemies: [x, y, face, buried] for a
 // zombie reveller, or the name of an enemy type or boss. layout places the chips,
@@ -14,6 +14,10 @@ const sections=[
   {stage:1,place:'West Street',art:'westStreet',hint:'Jump for the pint or smash its flight case.',
     layout:{gift:[96,228],red:[150,243],raised:[214,205],pie:[300,210]},
     waves:[[[346,228,-1,true]], [[-42,240,1],[522,214,-1]], ['deckchair']]},
+  {stage:1,place:'Budgins Corner',art:'budgins',hint:'Grab the chips, and give that post box a good kick.',
+    layout:{gift:[100,238],red:[320,246],raised:[392,206],pie:[262,214]},
+    scenery:[{kind:'postBox',x:196,y:198,halfWidth:12,halfDepth:6,height:50,hits:6,reward:750}],
+    waves:[[[300,226,-1,true],[420,244,-1,true]], ['deckchair',[-40,232,1]]]},
   {stage:1,place:'Sunnyside Recreation Ground',art:'sunnyside',daylight:true,grass:true,
     hint:'Something big and bouncy is waiting on the field.',
     layout:{gift:[82,240],red:[260,236],raised:[160,203],pie:[420,214]},

@@ -1,6 +1,9 @@
 // The Dunnings Music Festival: sound effects and the stage music. The finale
 // bands have their own tracks in bands.js.
 Object.assign(soundCues,{
+  post(n){n(0,.13,520,.17,'triangle',448);n(0,.06,1270,.08,'sine',1000);},
+  // The first notes of an ice cream van's chime.
+  iceCream(n){[79,84,83,81,79,76].forEach((m,i)=>{n(i*.09,i===5?.3:.11,hz(m),.15,'sine');n(i*.09,.06,hz(m+12),.05,'triangle');});},
   growl(n,r){n(0,.20,92,.075,'sawtooth',56);r(.01,.21,300,.13,160);},
   // Deckchairs creak open, then clap shut.
   deckchairOpen(n,r){n(0,.2,190,.08,'triangle',330);r(.02,.18,1250,.12,2300);},
