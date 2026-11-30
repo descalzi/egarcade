@@ -145,6 +145,10 @@ The transparent enemy sheets use one row of 76 × 60 cells. Read poses from left
 
 ## Finale and launch art
 
+`dunnings-stage-finale.webp` is a 480 × 270 close-up of the same pub garden stage for the final performance. The boards span approximately x = 24–456 and y = 150–205. The wooden front face ends at y = 222, where the lawn begins. The wider `dunnings-pub-garden.webp` is the gameplay arena.
+
+A tested starting layout places the musicians’ centres at x = 90, 190, 290 and 390 and their feet at y = 187, 194, 199 and 194. The performer sheets share the same cell size and baseline across all four bands. Place the audience along the lawn and clip any figures that extend past the bottom of the frame.
+
 Both finale sheets use transparent 96 × 96 cells. Each row is a separate four-frame loop.
 
 | File | Dimensions | Row order |
