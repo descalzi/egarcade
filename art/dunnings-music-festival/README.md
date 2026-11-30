@@ -126,7 +126,7 @@ Location references include John Baker’s [West Street photograph](https://www.
 | 3 | `sports-club-approach.webp` | `rugby-club.webp` | `story-microphone.webp` |
 | 4 | `dunnings-pub-gate.webp` | `dunnings-pub-garden.webp` | `story-keyboard.webp` |
 
-`budgins-corner.webp` is an additional 480 × 270 gameplay background with a fictional green corner shop, Victorian terraces and a clear foreground lane.
+`sunnyside-corner.webp` is an additional 480 × 270 gameplay background with the Sunnyside corner shop, Victorian terraces and a clear foreground lane.
 
 `letisgo-street.webp` is a 480 × 270 gameplay background with the LetisGo Italian restaurant, a burger shop and a stone church along an English terrace.
 
