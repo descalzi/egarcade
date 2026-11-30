@@ -126,6 +126,8 @@ Location references include John Baker’s [West Street photograph](https://www.
 | 3 | `sports-club-approach.webp` | `rugby-club.webp` | `story-microphone.webp` |
 | 4 | `dunnings-pub-gate.webp` | `dunnings-pub-garden.webp` | `story-keyboard.webp` |
 
+`budgins-corner.webp` is an additional 480 × 270 gameplay background with a fictional green corner shop, Victorian terraces and a clear foreground lane.
+
 The recovery posters show what happened after each boss. The recovered instruments appear in those posters and in the finale’s band art. The story renderer supplies the caption.
 
 Location references include the Town Council’s [East Court Grounds](https://www.eastgrinstead.gov.uk/east-court/grounds/), the [East Grinstead Sports Club site](https://egsc.org.uk/), and the supplied Old Dunnings Mill frontage and garden photos. The backgrounds adapt those views to leave room for a side-scrolling fight.
