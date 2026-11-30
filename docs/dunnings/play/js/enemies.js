@@ -1,6 +1,7 @@
 // The Dunnings Music Festival: the enemies. Zombie revellers crawl up out of the
 // ground, deckchairs snap shut on anyone who stands too close for too long,
-// bunting slithers along the lanes and dashes, and inflatable flamingos bounce.
+// bunting slithers along the lanes and dashes, inflatable flamingos bounce, and
+// roadie flight cases roll end over end.
 const revellerMoves=loadImage(assetUrl('../art/reveller-zombie.png'));
 const revellerRise=loadImage(assetUrl('../art/reveller-zombie-rise.png'));
 const revellerHurt=loadImage(assetUrl('../art/reveller-zombie-hurt.png'));
@@ -8,6 +9,7 @@ const revellerSink=loadImage(assetUrl('../art/reveller-zombie-sink.png'));
 const deckchairMoves=loadImage(assetUrl('../art/deckchair-enemy.png'));
 const buntingMoves=loadImage(assetUrl('../art/bunting-snake-enemy.png'));
 const flamingoMoves=loadImage(assetUrl('../art/inflatable-flamingo-enemy.png'));
+const roadieCaseMoves=loadImage(assetUrl('../art/rolling-roadie-crate-enemy.png'));
 // The festival enemy sheets stand their feet 2 pixels above the bottom of each cell.
 const festivalFeet=58;
 
@@ -479,5 +481,94 @@ enemyTypes.flamingo={
       z.time=.45;
     }
     playSound(z.hp<=0?'flamingoPop':'flamingoSqueak');
+  }
+};
+
+// Roadie flight cases wait on end, line up with your lane, wobble, then roll end
+// over end across the screen. Jump them or step aside, and kick them while they
+// stand still. A broken case spills a portion of chips.
+const roadieWobble=.5;
+const roadieRollSpeed=150;
+const roadieWait=.9;
+const roadieDefeat=.7;
+function updateRoadieCase(s,z,dt){
+  const h=s.hero;
+  const [minX,maxX]=onScreenLimits(z);
+  z.time=Math.max(0,z.time-dt);
+  z.stun=Math.max(0,z.stun-dt);
+  z.tell=z.phase==='wobble'?z.time:0;
+  if(z.phase==='wobble'){
+    if(!z.time){
+      z.phase='roll';
+      z.rolled=0;
+      playSound('caseRoll');
+    }
+    return;
+  }
+  if(z.phase==='roll'){
+    const start=z.x;
+    z.x=clamp(z.x+z.face*roadieRollSpeed*dt,minX,maxX);
+    z.rolled+=Math.abs(z.x-start);
+    z.stride+=dt;
+    const swept=h.x>=Math.min(start,z.x)-16&&h.x<=Math.max(start,z.x)+16;
+    if(swept&&Math.abs(h.y-z.y)<10&&h.z<18&&!h.immune)hurtHero(s,z.face);
+    // It stops on end once it has passed you, or at the edge of the screen.
+    const passed=(z.x-h.x)*z.face>60;
+    if(z.x<=minX||z.x>=maxX||passed&&z.rolled>90){
+      z.phase='wait';
+      z.time=roadieWait;
+      playSound('caseLand');
+    }
+    return;
+  }
+  if(z.stun||z.time)return;
+  const dx=h.x-z.x,dy=h.y-z.y;
+  if(!z.entered){
+    moveOnPavement(z,s.solids,clamp(dx,-90*dt,90*dt),0,minX,maxX);
+    z.stride+=dt;
+    return;
+  }
+  if(Math.abs(dy)>5){
+    moveOnPavement(z,s.solids,0,clamp(dy,-34*dt,34*dt),minX,maxX);
+    return;
+  }
+  z.face=dx<0?-1:1;
+  z.phase='wobble';
+  z.time=roadieWobble;
+  playSound('caseCreak');
+}
+function drawRoadieCase(g,z){
+  let pose=0;
+  if(z.hp<=0)pose=4;
+  else if(z.phase==='roll'||!z.entered)pose=reducedMotion.matches?0:Math.floor(z.stride*roadieRollSpeed/22)%4;
+  const wobble=z.phase==='wobble'&&!reducedMotion.matches?Math.sin(clock*40)*.08:0;
+  groundShadow(g,z.x,z.y,30);
+  g.save();
+  g.translate(Math.round(z.x),Math.round(z.y));
+  g.scale(z.face,1);
+  if(wobble)g.rotate(wobble);
+  if(z.hp<=0)g.globalAlpha=Math.min(1,z.sink/.3);
+  sprite(g,roadieCaseMoves,pose,0,76,60,-38,-festivalFeet);
+  g.restore();
+}
+enemyTypes.roadieCase={
+  spawn(index){
+    if(index===0)status.textContent='The roadies’ flight cases are rolling!';
+    return {kind:'roadieCase',...sideSpawn(index,[226,206,246]),hp:3,
+      phase:'wait',time:0,stride:0,stun:0,tell:0,shove:0,sink:0,rise:null};
+  },
+  update:updateRoadieCase,
+  draw:drawRoadieCase,
+  points:150,
+  defeatTime:roadieDefeat,
+  // A rolling case is too quick to hit; only an air kick lands on it.
+  dodges:(z,air)=>z.phase==='roll'&&!air,
+  onHit(z){
+    if(z.phase==='wobble'){
+      z.phase='wait';
+      z.time=.5;
+    }
+    playSound(z.hp<=0?'caseBurst':'crate');
+    if(z.hp<=0)state.gifts.push({x:z.x,y:z.y,height:0});
   }
 };

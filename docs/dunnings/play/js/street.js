@@ -7,6 +7,9 @@ const placeArt={
   letisGo:loadImage(assetUrl('../art/letisgo-street.webp')),
   eastCourt:loadImage(assetUrl('../art/east-court-approach.webp')),
   meridianHall:loadImage(assetUrl('../art/meridian-hall.webp')),
+  sportsClub:loadImage(assetUrl('../art/sports-club-approach.webp')),
+  rugbyClub:loadImage(assetUrl('../art/rugby-club.webp')),
+  pubGate:loadImage(assetUrl('../art/dunnings-pub-gate.webp')),
   pubGarden:loadImage(assetUrl('../art/dunnings-pub-garden.webp'))
 };
 // Flight case, chips, a full pint and a burger (the health pickup), 32x32 each.
@@ -14,7 +17,7 @@ const props=loadImage(assetUrl('../art/festival-props.png'));
 const iceCream=loadImage(assetUrl('../art/ice-cream-bonus.png'));
 
 // Scenes painted in daylight can be warmed towards dusk, to match the evening
-// story. Off until Martin has tried both in play.
+// story. Off: Martin kept the daytime scenes as painted.
 let duskTint=0;
 function drawDusk(g,amount){
   if(!amount)return;
