@@ -48,7 +48,7 @@ An episode is a play page with the same markup as `docs/play/index.html` (the ca
 
 ### Globals
 
-- `sections`: the screens of pavement, in order. Each has `stage`, `place`, `hint`, `art`, `waves`, and optionally `layout` (positions of the present, red crate, raised gold crate and health pickup) and `scenery` (kickable props). A wave is a list of entries: `[x, y, face, buried]` for the episode's street enemy, or the name of an enemy type or boss.
+- `sections`: the screens of pavement, in order. Each has `stage`, `place`, `hint`, `art`, `waves`, and optionally `layout` (positions of the present, red crate, raised gold crate and health pickup) `scenery` (kickable props) and `goldGift: false` (the raised crate on a stage's first screen holds an ordinary present instead of the gold one). A wave is a list of entries: `[x, y, face, buried]` for the episode's street enemy, or the name of an enemy type or boss.
 - `props`: a sheet of four 32x32 cells: crate, present, gold present, health pickup. The Big Reveal's are a crate, presents and a mince pie. Episode 2 could use a crate, chips, a full pint and a burger.
 - `episode`: text, art and hooks (below).
 

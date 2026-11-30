@@ -55,7 +55,7 @@ function newEncounter(look,section=0,hearts=5,score=0,entryScore=score){
       swing:0,combo:0,comboTime:0,kicked:false,hurt:0,stride:0,airborne:false,landing:0,pose:'idle'},
     section,entryScore,score,effects:[],projectiles:[],victoryPause:0,wave:0,cleared:false,phase:'fight',time:0,
     gifts:[{x:giftX,y:giftY,height:0},
-      {x:raisedX,y:raisedY,height:crateHeight,gold:section===firstSectionOf(area.stage),crate:'gold'}],
+      {x:raisedX,y:raisedY,height:crateHeight,gold:area.goldGift!==false&&section===firstSectionOf(area.stage),crate:'gold'}],
     crates:[{id:'red',x:redX,y:redY,intact:true},{id:'gold',x:raisedX,y:raisedY,intact:true}],
     scenery:(area.scenery??[]).map(prop=>({...prop,intact:true})),
     // A bonus moment, like a flyover, that holds the section open until it ends.

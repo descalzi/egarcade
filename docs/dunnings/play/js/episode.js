@@ -7,11 +7,14 @@
 
 // Each section is one screen. A wave lists enemies: [x, y, face, buried] for a
 // zombie reveller, or the name of an enemy type or boss. layout places the chips,
-// the flight case, the raised flight case with the pint on it, and the burger.
+// the flight case, the raised flight case with more chips on it, and the burger.
+// goldGift:false leaves the pint out of stage 1, which already has chips, flight
+// cases and the post box ice cream.
 // daylight marks scenes painted in the afternoon (see duskTint in street.js), and
 // grass gives the revellers' holes torn turf at the edge.
 const sections=[
-  {stage:1,place:'West Street',art:'westStreet',hint:'Jump for the pint or smash its flight case.',
+  {stage:1,place:'West Street',art:'westStreet',goldGift:false,
+    hint:'Jump for the chips or smash their flight case.',
     layout:{gift:[96,228],red:[150,243],raised:[214,205],pie:[300,210]},
     waves:[[[346,228,-1,true]], [[-42,240,1],[522,214,-1]], ['deckchair']]},
   {stage:1,place:'Budgins Corner',art:'budgins',hint:'Grab the chips, and give that post box a good kick.',
