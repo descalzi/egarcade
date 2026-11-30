@@ -17,7 +17,7 @@ const props=loadImage(assetUrl('../art/festival-props.png'));
 const iceCream=loadImage(assetUrl('../art/ice-cream-bonus.png'));
 
 // Scenes painted in daylight can be warmed towards dusk, to match the evening
-// story. Off until Martin has tried both in play.
+// story. Off: Martin kept the daytime scenes as painted.
 let duskTint=0;
 function drawDusk(g,amount){
   if(!amount)return;
