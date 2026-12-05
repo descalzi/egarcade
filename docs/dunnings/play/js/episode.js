@@ -88,9 +88,8 @@ storyPanels.oneManBand.next='Take the keyboard to the stage. Head right.';
 
 const lastSection=()=>state.section===sections.length-1;
 const episode={
-  // Where Back and Escape on the character screen go, until the episode has its
-  // own details page.
-  detailsPage:'../../',
+  // Where Back and Escape on the character screen go.
+  detailsPage:'../',
   selectBackground:placeArt.pubGarden,
   streetEnemy:'reveller',
   text:{
